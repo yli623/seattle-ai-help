@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI help for Seattle small businesses</title>
+<meta name="description" content="I help Seattle small businesses put AI to work on the tasks that eat their week. Set up together, in your shop, with tools you already use.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<style>
+  /* Tokens
+     paper   #F6F8F7  cool white, like a shop window on an overcast day
+     ink     #16251F  evergreen black for text
+     sign    #FF7A1A  hardware-store sign orange, used only on the sign
+     pine    #2C5B4C  links and buttons
+     moss    #55625D  secondary text (AA on paper)
+     mist    #E4EAE7  quiet section ground and rules */
+  :root {
+    --paper: #F6F8F7;
+    --ink: #16251F;
+    --sign: #FF7A1A;
+    --pine: #2C5B4C;
+    --pine-dark: #1F4337;
+    --moss: #55625D;
+    --mist: #E4EAE7;
+    --measure: 36rem;
+    --gutter: clamp(1.25rem, 5vw, 3rem);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Archivo", system-ui, sans-serif;
+    font-variation-settings: "wdth" 100;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  img, svg { display: block; max-width: 100%; }
+  a { color: var(--pine); text-underline-offset: 0.18em; }
+  a:hover { color: var(--pine-dark); }
+  :focus-visible { outline: 3px solid var(--sign); outline-offset: 3px; border-radius: 2px; }
+
+  .wrap { max-width: 68rem; margin: 0 auto; padding: 0 var(--gutter); }
+
+  /* Type scale (1.25 ratio) */
+  h1, h2, h3 { text-wrap: balance; line-height: 1.1; margin: 0; font-variation-settings: "wdth" 78; }
+  h1 { font-size: clamp(2.4rem, 6.2vw, 4.2rem); font-weight: 800; letter-spacing: -0.01em; }
+  h2 { font-size: clamp(1.75rem, 3.6vw, 2.5rem); font-weight: 750; }
+  h3 { font-size: 1.25rem; font-weight: 700; font-variation-settings: "wdth" 90; }
+  p { margin: 0; }
+
+  /* Header */
+  .site-header { padding: 1.25rem 0; }
+  .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .wordmark { font-weight: 800; font-size: 1.15rem; font-variation-settings: "wdth" 80; color: var(--ink); text-decoration: none; }
+  .wordmark span { font-weight: 400; color: var(--moss); }
+
+  .button {
+    display: inline-block;
+    background: var(--pine);
+    color: #fff;
+    font-weight: 650;
+    text-decoration: none;
+    padding: 0.85rem 1.4rem;
+    border-radius: 6px;
+    line-height: 1.2;
+  }
+  .button:hover { background: var(--pine-dark); color: #fff; }
+  .button.small { padding: 0.55rem 0.95rem; font-size: 0.95rem; }
+
+  /* Hero */
+  .hero { padding: clamp(1.5rem, 5vw, 4rem) 0 clamp(3rem, 8vw, 6rem); }
+  .hero .wrap { display: grid; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+  .hero-copy { max-width: var(--measure); }
+  .hero-copy p { font-size: 1.2rem; color: var(--moss); margin-top: 1.25rem; }
+  .hero-copy .actions { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: center; }
+  .hero-copy .actions .aside { font-size: 0.95rem; color: var(--moss); }
+
+  /* The sign: the one loud thing on the page */
+  .sign-hang { justify-self: center; width: min(20rem, 76vw); }
+  .sign-hang svg.string { width: 60%; margin: 0 auto; height: auto; }
+  .sign {
+    background: var(--sign);
+    color: #111;
+    border-radius: 4px;
+    padding: 0.55rem;
+    box-shadow: 0 18px 30px -18px rgba(22, 37, 31, 0.55);
+    transform-origin: 50% -2.5rem;
+    transform: rotate(-2.5deg);
+    animation: swing 2.4s cubic-bezier(.3,.6,.4,1) both;
+  }
+  .sign-inner {
+    border: 4px solid #111;
+    border-radius: 2px;
+    padding: 1rem 0.75rem 0.9rem;
+    text-align: center;
+  }
+  .sign-word {
+    display: block;
+    font-weight: 900;
+    font-variation-settings: "wdth" 62;
+    font-size: clamp(3rem, 15vw, 4.6rem);
+    line-height: 0.86;
+    letter-spacing: 0.01em;
+  }
+  .sign-small {
+    display: block;
+    margin-top: 0.7rem;
+    padding-top: 0.6rem;
+    border-top: 3px solid #111;
+    text-wrap: balance;
+    font-weight: 700;
+    font-variation-settings: "wdth" 85;
+    font-size: 1.05rem;
+    line-height: 1.25;
+  }
+  @keyframes swing {
+    0%   { transform: rotate(7deg); }
+    35%  { transform: rotate(-5deg); }
+    65%  { transform: rotate(0.5deg); }
+    100% { transform: rotate(-2.5deg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sign { animation: none; }
+  }
+
+  @media (min-width: 52rem) {
+    .hero .wrap { grid-template-columns: 1.35fr 0.9fr; }
+    .sign-hang { order: 2; }
+  }
+
+  /* Sections */
+  section.block { padding: clamp(3rem, 8vw, 5.5rem) 0; }
+  section.block.tint { background: var(--mist); }
+  .section-head { max-width: var(--measure); margin-bottom: 2.5rem; }
+  .section-head p { color: var(--moss); margin-top: 0.85rem; font-size: 1.1rem; }
+
+  /* Jobs list: rows, not cards */
+  .jobs { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 3rem; }
+  .jobs li { padding: 1.25rem 0; border-top: 2px solid var(--ink); }
+  .jobs li p { color: var(--moss); margin-top: 0.35rem; max-width: 32rem; }
+  @media (min-width: 46rem) { .jobs { grid-template-columns: 1fr 1fr; } }
+
+  /* Steps: a real sequence, so numbers earn their place */
+  .steps { list-style: none; margin: 0; padding: 0; counter-reset: step; display: grid; gap: 2rem; }
+  .steps li { counter-increment: step; display: grid; grid-template-columns: 3rem 1fr; gap: 0 1rem; max-width: 34rem; }
+  .steps li::before {
+    content: counter(step);
+    grid-row: span 2;
+    font-weight: 900;
+    font-variation-settings: "wdth" 62;
+    font-size: 2.6rem;
+    line-height: 1;
+    color: var(--pine);
+  }
+  .steps li p { color: var(--moss); margin-top: 0.3rem; }
+  @media (min-width: 60rem) {
+    .steps { grid-template-columns: repeat(4, 1fr); gap: 2.5rem; }
+    .steps li { grid-template-columns: 1fr; }
+    .steps li::before { grid-row: auto; margin-bottom: 0.6rem; }
+  }
+
+  /* Pilot note */
+  .pilot { display: grid; gap: 1.5rem 3rem; align-items: start; }
+  .pilot p + p { margin-top: 1rem; }
+  .pilot .body { max-width: var(--measure); font-size: 1.1rem; }
+  @media (min-width: 52rem) { .pilot { grid-template-columns: 0.8fr 1.2fr; } }
+
+  /* FAQ */
+  .faq { max-width: 44rem; }
+  .faq details { border-top: 2px solid var(--ink); padding: 1.1rem 0; }
+  .faq details:last-child { border-bottom: 2px solid var(--ink); }
+  .faq summary {
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 1.15rem;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; font-weight: 400; font-size: 1.5rem; line-height: 1; color: var(--pine); }
+  .faq details[open] summary::after { content: "\2212"; }
+  .faq details p { color: var(--moss); margin-top: 0.6rem; max-width: 38rem; }
+
+  /* About + contact */
+  .about { display: grid; gap: 2.5rem 4rem; }
+  .about .body p + p { margin-top: 1rem; }
+  .about .body { max-width: var(--measure); }
+  .contact-list { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: 0.6rem; font-size: 1.1rem; }
+  .contact-list strong { display: inline-block; min-width: 4.5rem; font-weight: 700; }
+  @media (min-width: 52rem) { .about { grid-template-columns: 1.1fr 0.9fr; } }
+
+  footer { padding: 2.5rem 0 3rem; color: var(--moss); font-size: 0.95rem; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="wordmark" href="#top">AI help <span>for Seattle shops</span></a>
+    <!-- TODO: replace with a booking link (Calendly, Cal.com or Google Calendar booking page) -->
+    <a class="button small" href="#contact">Book a chat</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="sign-hang" aria-hidden="true">
+        <svg class="string" viewBox="0 0 120 44" fill="none">
+          <circle cx="60" cy="5" r="4" fill="#16251F"/>
+          <path d="M60 6 L12 43 M60 6 L108 43" stroke="#16251F" stroke-width="1.5"/>
+        </svg>
+        <div class="sign">
+          <div class="sign-inner">
+            <span class="sign-word">HELP</span>
+            <span class="sign-word">WANTED?</span>
+            <span class="sign-small">Ask about AI before you hang this sign</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-copy">
+        <h1 id="hero-title">Help for the work nobody has time for.</h1>
+        <p>I help Seattle small businesses put AI to work on the tasks that eat your week: calling back leads, writing quotes, answering the same questions over and over. We set it up together, in your shop, with tools you already use.</p>
+        <div class="actions">
+          <a class="button" href="#contact">Book a 15-minute chat</a>
+          <span class="aside">Free. No tech skills needed.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block tint" aria-labelledby="jobs-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="jobs-title">Jobs AI can take off your plate</h2>
+        <p>Not robots or chatbots for the sake of it. Small, boring jobs that cost you hours or customers every week.</p>
+      </div>
+      <ul class="jobs">
+        <li>
+          <h3>Calling back missed calls</h3>
+          <p>A text goes out within a minute, asks what they need and offers a time. You stop losing jobs to whoever answered first.</p>
+        </li>
+        <li>
+          <h3>Writing quotes and estimates</h3>
+          <p>Turn your scribbled job notes into a clean quote you can check and send from your phone.</p>
+        </li>
+        <li>
+          <h3>Answering the same questions</h3>
+          <p>Hours, prices, parking, "do you do X?" Answered by email, text or your website, in your words.</p>
+        </li>
+        <li>
+          <h3>Asking for reviews</h3>
+          <p>Every happy customer gets a friendly ask at the right moment, and every review gets a reply.</p>
+        </li>
+        <li>
+          <h3>Keeping up with inventory and supplier prices</h3>
+          <p>A simple tracker that tells you what's running low and when a supplier's price changes.</p>
+        </li>
+        <li>
+          <h3>Matching invoices, orders and receipts</h3>
+          <p>Catch the mismatches before your bookkeeper, or a chargeback, does.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="how-title">How it works</h2>
+      </div>
+      <ol class="steps">
+        <li>
+          <h3>Chat for 15 minutes</h3>
+          <p>Tell me where your week goes and what keeps slipping. In person or on the phone.</p>
+        </li>
+        <li>
+          <h3>Pick one job</h3>
+          <p>We choose the one that costs you the most time or money. Just one, to start.</p>
+        </li>
+        <li>
+          <h3>Set it up together</h3>
+          <p>I build it with you in your own accounts and show your staff how it works. You keep everything.</p>
+        </li>
+        <li>
+          <h3>Check in after two weeks</h3>
+          <p>We look at what changed, fix what's awkward, and decide if it's worth keeping.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block tint" aria-labelledby="pilot-title">
+    <div class="wrap pilot">
+      <h2 id="pilot-title">Taking on a few free projects this winter</h2>
+      <div class="body">
+        <p>I'm working with a small number of Seattle businesses at no cost while I learn what helps owners most.</p>
+        <p>In return I ask for honest feedback and, if it works for you, a short testimonial. If it doesn't help, you've lost nothing but a couple of hours.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="faq-title">Questions owners ask</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Do I need to be good with computers?</summary>
+          <p>No. If you can send a text and an email, you can use what we set up. I do the technical part and leave you with simple instructions.</p>
+        </details>
+        <details>
+          <summary>What does it cost?</summary>
+          <p>The first chat is free, and this winter's pilot projects are free too. Some tools have a small monthly fee. I'll tell you before we pick anything that costs money.</p>
+        </details>
+        <details>
+          <summary>What happens to my customers' information?</summary>
+          <p>It stays in your accounts. You own the logins and the data, and nothing is shared without your say-so. Anything that messages customers gets your approval first.</p>
+        </details>
+        <details>
+          <summary>Will AI make mistakes with my customers?</summary>
+          <p>It can, so we start with jobs where a mistake is cheap, and you review anything important before it goes out. We only hand over more once you trust it.</p>
+        </details>
+        <details>
+          <summary>When are you available?</summary>
+          <p>Mostly weekends. That suits a lot of owners: we can talk before you open or during a quiet hour.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="block tint" id="contact" aria-labelledby="about-title">
+    <div class="wrap about">
+      <div class="body">
+        <h2 id="about-title">About me</h2>
+        <!-- TODO: edit this to your own voice and background -->
+        <p style="margin-top:1rem">I live in Seattle and work in tech as a product manager, where my job is figuring out what people actually need and getting it built.</p>
+        <p>I started this because the AI tools big companies use are now cheap enough for any corner shop, but nobody has time to work out where they fit. I'd like to help with that, one business at a time.</p>
+      </div>
+      <div>
+        <h2>Get in touch</h2>
+        <!-- TODO: swap the Book link for a booking page (Calendly, Cal.com or Google Calendar) when you have one -->
+        <ul class="contact-list">
+          <li><strong>Email</strong> <a href="mailto:yli623@gmail.com">yli623@gmail.com</a></li>
+          <li><strong>Text</strong> <a href="sms:+15038623389">(503) 862-3389</a></li>
+          <li><strong>Book</strong> <a href="mailto:yli623@gmail.com?subject=15-minute%20chat">Email me a good time</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">Seattle, Washington</div>
+</footer>
+
+</body>
+</html>
